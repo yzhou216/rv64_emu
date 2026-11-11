@@ -13,10 +13,11 @@ PROG = rv64_emu
 TESTS = fib_rec find_max_index get_bitseq is_pal_rec max3 str_to_int \
 	int_to_str midpoint quadratic sort to_upper
 
-# Link the assembly versions first and next to each other.  The cache
-# statistics depend on where they end up, so this keeps them independent
-# of the size of the C code, which comes from every directory under src.
-OBJS = $(TESTS:%=progs/%_s.o) \
+# Link the assembly versions first and next to each other, followed by
+# insn_s, which has no C version.  The cache statistics depend on where
+# the assembly ends up, so this keeps them independent of the size of
+# the C code, which comes from every directory under src.
+OBJS = $(TESTS:%=progs/%_s.o) progs/insn_s.o \
        $(patsubst %.c,%.o,$(wildcard src/*.c src/*/*.c)) \
        $(TESTS:%=progs/%_c.o)
 
