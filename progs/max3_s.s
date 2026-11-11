@@ -19,16 +19,14 @@ done:
 */
 
 max3_s:
-				# prologue
-	addi sp, sp, -8         # rv64 regs are 8 bytes
-	sd ra, (sp)             # rv64 SW is 4 bytes, SD is 8 bytes
+	addi sp, sp, -8         # prologue
+	sd ra, (sp)
 
 	jal max2_s
 	mv a1, a0               # a1 = max2(a0, a1)
 	mv a0, a2               # set up c in a0
-	jal max2_s              # max of a,b and c is in a0
+	jal max2_s              # a0 = max2(c, max2(a, b))
 
-				# epilogue
-	ld ra, (sp)             # LD gets 8 bytes from SP + 0
+	ld ra, (sp)             # epilogue
 	addi sp, sp, 8
 	ret

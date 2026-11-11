@@ -12,7 +12,7 @@
 */
 
 to_upper_s:
-	li t1, 'a'                  # li is pseudo for addi rd, zero, imm
+	li t1, 'a'                  # t1 = 'a', t2 = 'z' + 1
 	li t2, '{'
 
 loop:

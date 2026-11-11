@@ -3,7 +3,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 .align 4
-.global find_max_index_s
 .global sort_s
 
 /* sort_s sorts an array of 32-bit integers in-place,
@@ -18,10 +17,10 @@ sort_s:                 # prologue
 
 	li t0, 0            # t0 is loop index i
 	mv t1, a0           # t1 is &arr[i]
-			# t2 will be arr[i]
+	                    # t2 will be arr[i]
 	li t3, 0            # t3 is idx
 	mv t4, a0           # t4 is &arr[idx]
-		# t5 will be arr[idx]
+	                    # t5 will be arr[idx]
 loop:
 	bge t0, a1, done    # reached arr len?
 
@@ -49,7 +48,7 @@ loop:
 	add t4, a0, t6      # &arr[idx]
 	lw t2, (t1)         # arr[i]
 	lw t5, (t4)         # arr[idx]
-	blt t5, t2, next    # swap on GE (EQ unnecessary?)
+	blt t5, t2, next    # swap unless arr[idx] < arr[i]
 	sw t2, (t4)         # arr[idx] = arr[i]
 	sw t5, (t1)         # arr[i] = arr[idx]
 

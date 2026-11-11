@@ -12,7 +12,7 @@
 */
 
 pal_rec_s:
-	blt a1, a2, check_eq    # done if end >= start
+	blt a1, a2, check_eq    # done if start >= end
 	li a0, 1                # is pal if we hit the base case
 	j done
 
