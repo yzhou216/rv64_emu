@@ -49,8 +49,7 @@ static bool fib_rec_test([[maybe_unused]] int argc, char **argv,
 	result = fib_rec_s(n);
 	printf("Asm: %d\n", result);
 
-	rv_init(state, (uint32_t *)fib_rec_s, n, 0, 0, 0);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)fib_rec_s, n, 0, 0, 0);
 	printf("Emu: %d\n", result);
 	return true;
 }
@@ -69,8 +68,7 @@ static bool get_bitseq_test([[maybe_unused]] int argc, char **argv,
 	result = get_bitseq_s(n, start, end);
 	printf("Asm: %d\n", result);
 
-	rv_init(state, (uint32_t *)get_bitseq_s, n, start, end, 0);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)get_bitseq_s, n, start, end, 0);
 	printf("Emu: %d\n", result);
 	return true;
 }
@@ -88,8 +86,8 @@ static bool pal_test([[maybe_unused]] int argc, char **argv,
 	result = pal_rec_s(str, 0, end);
 	printf("Asm: %s\n", result ? "is a palindrome" : "is not a palindrome");
 
-	rv_init(state, (uint32_t *)pal_rec_s, (uint64_t)str, 0, end, 0);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)pal_rec_s, (uint64_t)str, 0, end,
+			    0);
 	printf("Emu: %s\n", result ? "is a palindrome" : "is not a palindrome");
 	return true;
 }
@@ -114,9 +112,8 @@ static bool int_to_str_test(int argc, char **argv, struct rv_state *state)
 	printf("Asm: %s\n", out);
 
 	memset(out, 0, sizeof(out));
-	rv_init(state, (uint32_t *)int_to_str_s, value, (uint64_t)out,
-		base, 0);
-	rv_emulate(state);
+	rv_emulate(state, (uint32_t *)int_to_str_s, value, (uint64_t)out,
+		   base, 0);
 	printf("Emu: %s\n", out);
 	return true;
 }
@@ -135,8 +132,7 @@ static bool max3_test([[maybe_unused]] int argc, char **argv,
 	result = max3_s(a, b, c);
 	printf("Asm: %d\n", result);
 
-	rv_init(state, (uint32_t *)max3_s, a, b, c, 0);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)max3_s, a, b, c, 0);
 	printf("Emu: %d\n", result);
 	return true;
 }
@@ -154,8 +150,7 @@ static bool midpoint_test([[maybe_unused]] int argc, char **argv,
 	result = midpoint_s(start, end);
 	printf("Asm: %d\n", result);
 
-	rv_init(state, (uint32_t *)midpoint_s, start, end, 0, 0);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)midpoint_s, start, end, 0, 0);
 	printf("Emu: %d\n", result);
 	return true;
 }
@@ -175,8 +170,7 @@ static bool quadratic_test([[maybe_unused]] int argc, char **argv,
 	result = quadratic_s(x, a, b, c);
 	printf("Asm: %d\n", result);
 
-	rv_init(state, (uint32_t *)quadratic_s, x, a, b, c);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)quadratic_s, x, a, b, c);
 	printf("Emu: %d\n", result);
 	return true;
 }
@@ -201,8 +195,7 @@ static bool sort_test(int argc, char **argv, struct rv_state *state)
 	print_array("Asm:", sorted, len);
 
 	copy_array(sorted, values, len);
-	rv_init(state, (uint32_t *)sort_s, (uint64_t)sorted, len, 0, 0);
-	rv_emulate(state);
+	rv_emulate(state, (uint32_t *)sort_s, (uint64_t)sorted, len, 0, 0);
 	print_array("Emu:", sorted, len);
 	return true;
 }
@@ -226,8 +219,8 @@ static bool str_to_int_test([[maybe_unused]] int argc, char **argv,
 	result = str_to_int_s(str, base);
 	printf("Asm: %d\n", result);
 
-	rv_init(state, (uint32_t *)str_to_int_s, (uint64_t)str, base, 0, 0);
-	result = rv_emulate(state);
+	result = rv_emulate(state, (uint32_t *)str_to_int_s, (uint64_t)str,
+			    base, 0, 0);
 	printf("Emu: %d\n", result);
 	return true;
 }
@@ -251,9 +244,8 @@ static bool to_upper_test([[maybe_unused]] int argc, char **argv,
 	printf("Asm: %s\n", out);
 
 	strcpy(out, str);
-	rv_init(state, (uint32_t *)to_upper_s, (uint64_t)str, (uint64_t)out,
-		0, 0);
-	rv_emulate(state);
+	rv_emulate(state, (uint32_t *)to_upper_s, (uint64_t)str, (uint64_t)out,
+		   0, 0);
 	printf("Emu: %s\n", out);
 	return true;
 }
@@ -272,8 +264,7 @@ static bool insn_test([[maybe_unused]] int argc, [[maybe_unused]] char **argv,
 	print_results("Asm:", results, n);
 
 	memset(results, 0, sizeof(results));
-	rv_init(state, (uint32_t *)insn_s, (uint64_t)results, 0, 0, 0);
-	n = rv_emulate(state);
+	n = rv_emulate(state, (uint32_t *)insn_s, (uint64_t)results, 0, 0, 0);
 	print_results("Emu:", results, n);
 	return true;
 }
