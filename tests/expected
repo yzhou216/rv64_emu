@@ -39,9 +39,9 @@ Asm: 86
 Emu: 86
 [exit 0]
 $ get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 [exit 0]
 $ int_to_str 1234 -o 10
 C: 1234
@@ -316,9 +316,9 @@ Conditional branches   = 1 (10.00%)
   Branches not taken   = 0 (0.00%)
 [exit 0]
 $ -a get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Analysis
 Instructions Executed  = 10
 R-type + I-type        = 8 (80.00%)
@@ -906,9 +906,9 @@ Misses (hot)  = 0
 % Used        = 25.00%
 [exit 0]
 $ -dm 64 4 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = direct mapped
 Size          = 64 words
@@ -1562,9 +1562,9 @@ Misses (hot)  = 0
 % Used        = 62.50%
 [exit 0]
 $ -dm 16 1 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = direct mapped
 Size          = 16 words
@@ -2218,9 +2218,9 @@ Misses (hot)  = 0
 % Used        = 37.50%
 [exit 0]
 $ -dm 32 2 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = direct mapped
 Size          = 32 words
@@ -2874,9 +2874,9 @@ Misses (hot)  = 0
 % Used        = 25.00%
 [exit 0]
 $ -sa 64 4 4 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = set associative
 Size          = 64 words
@@ -3530,9 +3530,9 @@ Misses (hot)  = 0
 % Used        = 62.50%
 [exit 0]
 $ -sa 16 1 4 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = set associative
 Size          = 16 words
@@ -4186,9 +4186,9 @@ Misses (hot)  = 0
 % Used        = 37.50%
 [exit 0]
 $ -sa 32 2 2 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = set associative
 Size          = 32 words
@@ -4842,9 +4842,9 @@ Misses (hot)  = 0
 % Used        = 15.62%
 [exit 0]
 $ -sa 64 1 8 get_bitseq -1 0 31
-C: -1
-Asm: -1
-Emu: -1
+C: 4294967295
+Asm: 4294967295
+Emu: 4294967295
 === Cache (I)
 Type          = set associative
 Size          = 64 words
@@ -5602,6 +5602,48 @@ Misses (cold) = 5
 Misses (hot)  = 0
 % Used        = 0.12%
 [exit 0]
+$ int_to_str 5 -o 1
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ int_to_str 5 -o 8
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ to_upper aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+C: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Asm: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+Emu: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+[exit 0]
+$ to_upper aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+rv64_emu: to_upper takes at most 1023 characters
+[exit 1]
 $ is_pal aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 C: is a palindrome
 Asm: is a palindrome
@@ -5611,4 +5653,213 @@ $ is_pal aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 C: is a palindrome
 Asm: is a palindrome
 rv64_emu: emulated stack overflow
+[exit 1]
+$ str_to_int 0b12
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ str_to_int 1z
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ str_to_int -17
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ str_to_int 0x
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ str_to_int 0xBeEf
+C: 48879
+Asm: 48879
+Emu: 48879
+[exit 0]
+$ get_bitseq 94116 10 3
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ get_bitseq 94116 12 32
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ fib_rec 1x
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ max3 1 two 3
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ midpoint 2147483648 0
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ quadratic 1 2 3 +
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ sort 3 1 4x
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
+[exit 1]
+$ int_to_str 255 -o 0x10
+usage: rv64_emu [-a] [-v] [-dm <size> <block>] [-sa <size> <block> <ways>]
+                <prog> [<arg> ...]
+
+programs:
+  fib_rec    <n>
+  get_bitseq <n> <start> <end>
+  insn
+  int_to_str <n> [-o <base>]
+  is_pal     <string>
+  max3       <a> <b> <c>
+  midpoint   <start> <end>
+  quadratic  <x> <a> <b> <c>
+  sort       <n> ...
+  str_to_int <string>
+  to_upper   <string>
 [exit 1]
