@@ -5,22 +5,20 @@
 CFLAGS = -std=c2y -g -Wall -Wextra
 ASFLAGS = -g -march=rv64g
 LDFLAGS =
+RUN =
 
 PROG = rv64_emu
 
-# The C sources come from every directory under src
-OBJS = $(patsubst %.c,%.o,$(wildcard src/*.c src/*/*.c))       \
-       progs/fib_rec_c.o progs/fib_rec_s.o                     \
-       progs/find_max_index_c.o progs/find_max_index_s.o       \
-       progs/get_bitseq_c.o progs/get_bitseq_s.o               \
-       progs/is_pal_rec_c.o progs/is_pal_rec_s.o               \
-       progs/max3_c.o progs/max3_s.o                           \
-       progs/str_to_int_c.o progs/str_to_int_s.o               \
-       progs/int_to_str_c.o progs/int_to_str_s.o               \
-       progs/midpoint_c.o progs/midpoint_s.o                   \
-       progs/quadratic_c.o progs/quadratic_s.o                 \
-       progs/sort_c.o progs/sort_s.o                           \
-       progs/to_upper_c.o progs/to_upper_s.o
+# Test programs, each with a C version and an assembly version
+TESTS = fib_rec find_max_index get_bitseq is_pal_rec max3 str_to_int \
+	int_to_str midpoint quadratic sort to_upper
+
+# Link the assembly versions first and next to each other.  The cache
+# statistics depend on where they end up, so this keeps them independent
+# of the size of the C code, which comes from every directory under src.
+OBJS = $(TESTS:%=progs/%_s.o) \
+       $(patsubst %.c,%.o,$(wildcard src/*.c src/*/*.c)) \
+       $(TESTS:%=progs/%_c.o)
 
 # The compiler lists the headers of each object in a .d file next to it
 %.o: %.c
@@ -32,9 +30,13 @@ OBJS = $(patsubst %.c,%.o,$(wildcard src/*.c src/*/*.c))       \
 $(PROG): $(OBJS)
 	$(CC) $(CFLAGS) $(LDFLAGS) -o $@ $^
 
+check: $(PROG)
+	RUN='$(RUN)' tests/run.sh ./$(PROG)
+	tests/agree.sh $(RUN) ./$(PROG)
+
 clean:
 	rm -f $(PROG) $(OBJS) $(OBJS:.o=.d)
 
-.PHONY: clean
+.PHONY: check clean
 
 -include $(OBJS:.o=.d)
